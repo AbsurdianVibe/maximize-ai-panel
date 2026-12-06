@@ -1,0 +1,59 @@
+{
+  "name": "maximize-ai-panel",
+  "displayName": "Maximize AI Panel",
+  "description": "Przycisk na pasku stanu do maksymalizacji i przywracania prawego panelu (Secondary Side Bar) w Antigravity IDE, Cursor, Windsurf i VS Code.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "maximize",
+    "secondary sidebar",
+    "auxiliary bar",
+    "ai panel",
+    "antigravity",
+    "cursor",
+    "windsurf",
+    "status bar"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Maximize AI Panel",
+      "properties": {
+        "maximizeAiPanel.alignment": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "default": "right",
+          "description": "Strona paska stanu (prawa lub lewa), po której wyświetlany jest przycisk maksymalizacji prawego panelu."
+        },
+        "maximizeAiPanel.priority": {
+          "type": "number",
+          "default": -100,
+          "description": "Priorytet położenia przycisku na pasku stanu. Wyższa wartość przesuwa przycisk bardziej w lewo w grupie prawej (np. 100.025 dla pozycji między Tab Settings a Antigravity, -100 dla prawego skraju)."
+        },
+        "maximizeAiPanel.icon": {
+          "type": "string",
+          "default": "$(sparkle)",
+          "description": "Ikona lub etykieta przycisku na pasku stanu w składni Codicon (np. $(sparkle), $(layout-sidebar-right))."
+        },
+        "maximizeAiPanel.tooltipLabel": {
+          "type": "string",
+          "default": "Maximize AI Panel",
+          "description": "Bazowy tekst podpowiedzi (tooltipa) wyświetlany przed skrótem klawiszowym w nawiasie."
+        }
+      }
+    }
+  }
+}

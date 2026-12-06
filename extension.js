@@ -1,0 +1,145 @@
+/**
+ * @fileoverview Punkt wejścia rozszerzenia VS Code dodającego konfigurowalny przycisk maksymalizacji prawego panelu.
+ *
+ * Przepływ danych: podczas aktywacji odczytuje ustawienia z sekcji `maximizeAiPanel` (strona, priorytet,
+ * ikona, etykieta tooltipa), tworzy element Status Bar podpięty pod `workbench.action.toggleMaximizedAuxiliaryBar`,
+ * wyznacza ścieżkę `keybindings.json` i utrzymuje aktualny tooltip oraz pozycję przycisku na żywo przy zmianie
+ * skrótów lub ustawień (przebudowując StatusBarItem bez wymuszania przeładowania okna).
+ * Zależności: API `vscode` oraz lokalny moduł `./odczytSkrotu`.
+ * Niezmienniki: bieżący element paska stanu i subskrypcje są zawsze zwalniane przy przebudowie i dezaktywacji.
+ */
+
+'use strict';
+
+const vscode = require('vscode');
+const {
+  wyznaczSciezkePlikuSkrotow,
+  odczytajSkrotZPliku,
+  zbudujTrescTooltipa,
+  obserwujZmianySkrotow
+} = require('./odczytSkrotu');
+
+const SEKCJA_KONFIGURACJI = 'maximizeAiPanel';
+const NAZWA_ELEMENTU_PASKA_STANU = 'Maximize AI Panel';
+const KOMENDA_MAKSYMALIZACJI = 'workbench.action.toggleMaximizedAuxiliaryBar';
+const DOMYSLNA_IKONA = '$(sparkle)';
+const DOMYSLNA_ETYKIETA_TOOLTIPA = 'Maximize AI Panel';
+const DOMYSLNY_PRIORYTET = -100;
+const WYROWNANIE_LEWE = 'left';
+
+/**
+ * Odczytuje niepusty ciąg znaków z konfiguracji lub zwraca wartość domyślną.
+ * @param {vscode.WorkspaceConfiguration} konfiguracja Obiekt konfiguracji sekcji.
+ * @param {string} klucz Nazwa klucza ustawienia.
+ * @param {string} wartoscDomyslna Wartość zapasowa dla pustego lub błędnego wpisu.
+ * @returns {string} Zwalidowana wartość tekstowa.
+ */
+function odczytajNiepustyTekst(konfiguracja, klucz, wartoscDomyslna) {
+  const wartosc = konfiguracja.get(klucz);
+  if (typeof wartosc !== 'string' || !wartosc.trim()) {
+    return wartoscDomyslna;
+  }
+
+  return wartosc.trim();
+}
+
+/**
+ * Odczytuje i waliduje ustawienia przycisku z konfiguracji użytkownika/obszaru roboczego.
+ * @returns {{ wyrownanie: vscode.StatusBarAlignment, priorytet: number, ikona: string, etykietaTooltipa: string }} Znormalizowana konfiguracja przycisku.
+ */
+function odczytajKonfiguracjePrzycisku() {
+  const konf = vscode.workspace.getConfiguration(SEKCJA_KONFIGURACJI);
+  const surowyPriorytet = konf.get('priority');
+  const priorytet = typeof surowyPriorytet === 'number' && Number.isFinite(surowyPriorytet)
+    ? surowyPriorytet
+    : DOMYSLNY_PRIORYTET;
+
+  return {
+    wyrownanie: konf.get('alignment') === WYROWNANIE_LEWE
+      ? vscode.StatusBarAlignment.Left
+      : vscode.StatusBarAlignment.Right,
+    priorytet,
+    ikona: odczytajNiepustyTekst(konf, 'icon', DOMYSLNA_IKONA),
+    etykietaTooltipa: odczytajNiepustyTekst(konf, 'tooltipLabel', DOMYSLNA_ETYKIETA_TOOLTIPA)
+  };
+}
+
+/**
+ * Aktualizuje tooltip oraz etykietę dostępności przycisku na podstawie aktualnego skrótu z dysku.
+ * @param {vscode.StatusBarItem} elementPaska Instancja elementu na pasku stanu.
+ * @param {string|null} sciezkaPlikuSkrotow Ścieżka do pliku `keybindings.json` użytkownika.
+ * @param {string} etykietaTooltipa Bazowa etykieta wyświetlana przed skrótem.
+ */
+function aktualizujTooltip(elementPaska, sciezkaPlikuSkrotow, etykietaTooltipa) {
+  const skrot = odczytajSkrotZPliku(sciezkaPlikuSkrotow, KOMENDA_MAKSYMALIZACJI);
+  const tresc = zbudujTrescTooltipa(etykietaTooltipa, skrot);
+
+  elementPaska.tooltip = tresc;
+  elementPaska.accessibilityInformation = {
+    label: tresc,
+    role: 'button'
+  };
+}
+
+/**
+ * Tworzy i wyświetla nowy element na pasku stanu zgodnie z przekazaną konfiguracją.
+ * @param {{ wyrownanie: vscode.StatusBarAlignment, priorytet: number, ikona: string, etykietaTooltipa: string }} konfiguracja Ustawienia przycisku.
+ * @param {string|null} sciezkaPlikuSkrotow Ścieżka pliku `keybindings.json`.
+ * @returns {vscode.StatusBarItem} Utworzony i wyświetlony element paska stanu.
+ */
+function utworzElementPaska(konfiguracja, sciezkaPlikuSkrotow) {
+  // Przeciążenie 2-argumentowe bez stałego ID omija cache _existingItems w VS Code, umożliwiając zmianę pozycji na żywo.
+  const elementPaska = vscode.window.createStatusBarItem(
+    konfiguracja.wyrownanie,
+    konfiguracja.priorytet
+  );
+
+  elementPaska.name = NAZWA_ELEMENTU_PASKA_STANU;
+  elementPaska.text = konfiguracja.ikona;
+  elementPaska.command = KOMENDA_MAKSYMALIZACJI;
+
+  aktualizujTooltip(elementPaska, sciezkaPlikuSkrotow, konfiguracja.etykietaTooltipa);
+  elementPaska.show();
+  return elementPaska;
+}
+
+/**
+ * Rejestruje przycisk na pasku stanu, obserwator zmian skrótów oraz nasłuchiwacz konfiguracji.
+ * @param {vscode.ExtensionContext} kontekst Kontekst cyklu życia rozszerzenia przekazany przez hosta VS Code.
+ */
+function activate(kontekst) {
+  const sciezkaPlikuSkrotow = wyznaczSciezkePlikuSkrotow(kontekst.globalStorageUri.fsPath);
+  let konfiguracja = odczytajKonfiguracjePrzycisku();
+  let elementPaska = utworzElementPaska(konfiguracja, sciezkaPlikuSkrotow);
+
+  const obserwatorSkrotow = obserwujZmianySkrotow(sciezkaPlikuSkrotow, () => {
+    aktualizujTooltip(elementPaska, sciezkaPlikuSkrotow, konfiguracja.etykietaTooltipa);
+  });
+
+  // Alignment i priority są niemutowalne po utworzeniu StatusBarItem — zmiana wymaga jego odtworzenia.
+  const nasluchiwaczKonfiguracji = vscode.workspace.onDidChangeConfiguration((zdarzenie) => {
+    if (!zdarzenie.affectsConfiguration(SEKCJA_KONFIGURACJI)) {
+      return;
+    }
+
+    elementPaska.dispose();
+    konfiguracja = odczytajKonfiguracjePrzycisku();
+    elementPaska = utworzElementPaska(konfiguracja, sciezkaPlikuSkrotow);
+  });
+
+  kontekst.subscriptions.push(
+    { dispose() { elementPaska.dispose(); } },
+    obserwatorSkrotow,
+    nasluchiwaczKonfiguracji
+  );
+}
+
+/**
+ * Zwalnia zasoby przy zamykaniu rozszerzenia (sprzątanie realizuje `kontekst.subscriptions`).
+ */
+function deactivate() {}
+
+module.exports = {
+  activate,
+  deactivate
+};
