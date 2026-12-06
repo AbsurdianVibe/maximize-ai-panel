@@ -1,43 +1,45 @@
+**Language / Język:** **English** | [Polski](README.pl.md)
+
 # Maximize AI Panel
 
-Rozszerzenie dla edytorów opartych na VS Code (Antigravity IDE, Cursor, Windsurf, Visual Studio Code) dodające konfigurowalny przycisk na pasku stanu (Status Bar) do maksymalizacji i przywracania prawego panelu (`workbench.action.toggleMaximizedAuxiliaryBar`).
+An extension for VS Code-based editors (Antigravity IDE, Cursor, Windsurf, Visual Studio Code) that adds a configurable Status Bar button to maximize and restore the right panel (`workbench.action.toggleMaximizedAuxiliaryBar`).
 
-## Wymagania
+## Requirements
 
-- Silnik `vscode` w wersji `^1.97.0` lub nowszej (z obsługą komendy `workbench.action.toggleMaximizedAuxiliaryBar`).
+- `vscode` engine version `^1.97.0` or newer (supporting the `workbench.action.toggleMaximizedAuxiliaryBar` command).
 
-## Działanie
+## How It Works
 
-- Kliknięcie przycisku na pasku stanu maksymalizuje prawy panel (Secondary Side Bar) lub przywraca poprzedni układ okna.
-- Tooltip przycisku odczytuje na żywo aktywny skrót klawiszowy z pliku `keybindings.json` użytkownika (z obsługą formatowania dla Windows/Linux oraz `Option` na macOS) i prezentuje go w formacie `<etykieta> (<skrót>)`.
+- Clicking the Status Bar button maximizes the right panel (Secondary Side Bar) or restores the previous window layout.
+- The button tooltip dynamically reads the active keyboard shortcut from the user's `keybindings.json` file (with formatting support for Windows/Linux and `Option` on macOS) and displays it in the `<label> (<shortcut>)` format.
 
-## Ustawienia (`Settings`)
+## Settings
 
-Zmiany konfiguracji działają na żywo (bez konieczności przeładowania okna):
+Configuration changes take effect live (no window reload required):
 
-- `maximizeAiPanel.alignment`: strona paska stanu (`"right"` lub `"left"`, domyślnie `"right"`).
-- `maximizeAiPanel.priority`: priorytet położenia na pasku stanu (domyślnie `-100`). Wyższa wartość przesuwa przycisk bardziej w lewo w grupie prawej (np. `100.025` dla pozycji między `Tab Settings` a `Antigravity`).
-- `maximizeAiPanel.icon`: ikona lub tekst przycisku w składni Codicon (domyślnie `"$(sparkle)"`).
-- `maximizeAiPanel.tooltipLabel`: bazowy tekst tooltipa wyświetlany przed skrótem w nawiasie (domyślnie `"Maximize AI Panel"`).
+- `maximizeAiPanel.alignment`: Status Bar side (`"right"` or `"left"`, default `"right"`).
+- `maximizeAiPanel.priority`: Status Bar position priority (default `-100`). A higher value moves the button further left within the right group (e.g., `100.025` for positioning between `Tab Settings` and `Antigravity`).
+- `maximizeAiPanel.icon`: button icon or text in Codicon syntax (default `"$(sparkle)"`).
+- `maximizeAiPanel.tooltipLabel`: base tooltip text displayed before the shortcut in parentheses (default `"Maximize AI Panel"`).
 
-## Budowanie i instalacja lokalna (`.vsix`)
+## Building and Local Installation (`.vsix`)
 
-Wymagane: zainstalowane środowisko Node.js (zapewniające `npx`).
+Required: Node.js installed (providing `npx`).
 
-1. W katalogu projektu wygeneruj paczkę `maximize-ai-panel-<wersja>.vsix`:
+1. In the project directory, generate the `maximize-ai-panel-<version>.vsix` package:
 
 ```powershell
 npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository
 ```
 
-2. Zainstaluj wygenerowany plik lokalnie z linii poleceń (Antigravity IDE lub VS Code):
+2. Install the generated file locally from the command line (Antigravity IDE or VS Code):
 
 ```powershell
 antigravity-ide --install-extension maximize-ai-panel-0.2.0.vsix --force
-# lub dla VS Code:
+# or for VS Code:
 code --install-extension maximize-ai-panel-0.2.0.vsix --force
 ```
 
-   Alternatywnie zainstaluj przez interfejs IDE: `Extensions` → menu `...` → `Install from VSIX...`.
+   Alternatively, install via the IDE UI: `Extensions` → `...` menu → `Install from VSIX...`.
 
-3. Po instalacji lub aktualizacji wykonaj `Developer: Reload Window` (`Ctrl+Shift+P`), aby aktywować nową wersję w otwartym oknie.
+3. After installation or update, run `Developer: Reload Window` (`Ctrl+Shift+P`) to activate the new version in the open window.
