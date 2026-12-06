@@ -1,5 +1,7 @@
 *.vsix
 test.js
 .git/**
+.github/**
 .vscode/**
 .gitignore
+README.pl.md

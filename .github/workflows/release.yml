@@ -1,0 +1,48 @@
+name: Release and Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Package and Publish Extension
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Package VSIX
+        id: package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]] && [[ "${GITHUB_REF_NAME}" != "v${VERSION}" ]]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${VERSION}" >&2
+            exit 1
+          fi
+          VSIX_FILE="maximize-ai-panel-${VERSION}.vsix"
+          npx --yes @vscode/vsce@latest package --no-dependencies --out "${VSIX_FILE}"
+          echo "vsix=${VSIX_FILE}" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish to VS Code Marketplace (OIDC)
+        run: npx --yes @vscode/vsce@latest publish --packagePath "${{ steps.package.outputs.vsix }}" --oidc
+
+      - name: Publish to Open VSX Registry
+        run: npx --yes ovsx@latest publish "${{ steps.package.outputs.vsix }}" -p "${{ secrets.OVSX_PAT }}"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" "${{ steps.package.outputs.vsix }}" --title "${GITHUB_REF_NAME}" --generate-notes

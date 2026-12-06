@@ -4,6 +4,8 @@
 
 Rozszerzenie dla edytorów opartych na VS Code (Antigravity IDE, Cursor, Windsurf, Visual Studio Code) dodające konfigurowalny przycisk na pasku stanu (Status Bar) do maksymalizacji i przywracania prawego panelu (`workbench.action.toggleMaximizedAuxiliaryBar`).
 
+![Przycisk Maximize AI Panel na pasku stanu oraz dynamiczny tooltip ze skrótem](assets/preview.png)
+
 ## Wymagania
 
 - Silnik `vscode` w wersji `^1.102.0` lub nowszej (z obsługą komendy `workbench.action.toggleMaximizedAuxiliaryBar`).
@@ -22,6 +24,14 @@ Zmiany konfiguracji działają na żywo (bez konieczności przeładowania okna):
 - `maximizeAiPanel.icon`: ikona lub tekst przycisku w składni Codicon (domyślnie `"$(sparkle)"`).
 - `maximizeAiPanel.tooltipLabel`: bazowy tekst tooltipa wyświetlany przed skrótem w nawiasie (domyślnie `"Maximize AI Panel"`).
 
+## Instalacja
+
+Zainstaluj bezpośrednio z widoku **Extensions** (`Ctrl+Shift+X`) w VS Code (Visual Studio Marketplace) lub Antigravity IDE / Cursor / Windsurf (Open VSX Registry), wyszukując **`Maximize AI Panel`** (`absurdianvibe.maximize-ai-panel`), albo przez Quick Open (`Ctrl+P`):
+
+```text
+ext install absurdianvibe.maximize-ai-panel
+```
+
 ## Budowanie i instalacja lokalna (`.vsix`)
 
 Wymagane: zainstalowane środowisko Node.js (zapewniające `npx`).
@@ -29,7 +39,7 @@ Wymagane: zainstalowane środowisko Node.js (zapewniające `npx`).
 1. W katalogu projektu wygeneruj paczkę `maximize-ai-panel-<wersja>.vsix`:
 
 ```powershell
-npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository
+npx --yes @vscode/vsce package --no-dependencies
 ```
 
 2. Zainstaluj wygenerowany plik lokalnie z linii poleceń (Antigravity IDE lub VS Code):

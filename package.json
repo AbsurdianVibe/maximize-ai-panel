@@ -3,12 +3,21 @@
   "displayName": "Maximize AI Panel",
   "description": "%extension.description%",
   "version": "0.2.0",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#161B26",
+    "theme": "dark"
+  },
   "publisher": "absurdianvibe",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AbsurdianVibe/maximize-ai-panel.git"
   },
+  "bugs": {
+    "url": "https://github.com/AbsurdianVibe/maximize-ai-panel/issues"
+  },
+  "homepage": "https://github.com/AbsurdianVibe/maximize-ai-panel#readme",
   "engines": {
     "vscode": "^1.102.0"
   },

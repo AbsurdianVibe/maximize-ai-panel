@@ -4,6 +4,8 @@
 
 An extension for VS Code-based editors (Antigravity IDE, Cursor, Windsurf, Visual Studio Code) that adds a configurable Status Bar button to maximize and restore the right panel (`workbench.action.toggleMaximizedAuxiliaryBar`).
 
+![Maximize AI Panel Status Bar button and live shortcut tooltip](assets/preview.png)
+
 ## Requirements
 
 - `vscode` engine version `^1.102.0` or newer (supporting the `workbench.action.toggleMaximizedAuxiliaryBar` command).
@@ -22,6 +24,14 @@ Configuration changes take effect live (no window reload required):
 - `maximizeAiPanel.icon`: button icon or text in Codicon syntax (default `"$(sparkle)"`).
 - `maximizeAiPanel.tooltipLabel`: base tooltip text displayed before the shortcut in parentheses (default `"Maximize AI Panel"`).
 
+## Installation
+
+Install directly from the **Extensions** view (`Ctrl+Shift+X`) in VS Code (Visual Studio Marketplace) or Antigravity IDE / Cursor / Windsurf (Open VSX Registry) by searching for **`Maximize AI Panel`** (`absurdianvibe.maximize-ai-panel`), or via Quick Open (`Ctrl+P`):
+
+```text
+ext install absurdianvibe.maximize-ai-panel
+```
+
 ## Building and Local Installation (`.vsix`)
 
 Required: Node.js installed (providing `npx`).
@@ -29,7 +39,7 @@ Required: Node.js installed (providing `npx`).
 1. In the project directory, generate the `maximize-ai-panel-<version>.vsix` package:
 
 ```powershell
-npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository
+npx --yes @vscode/vsce package --no-dependencies
 ```
 
 2. Install the generated file locally from the command line (Antigravity IDE or VS Code):
