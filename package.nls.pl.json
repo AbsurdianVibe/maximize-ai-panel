@@ -1,0 +1,7 @@
+{
+  "extension.description": "Przycisk na pasku stanu do maksymalizacji i przywracania prawego panelu (Secondary Side Bar) w Antigravity IDE, Cursor, Windsurf i VS Code.",
+  "config.alignment.description": "Strona paska stanu (prawa lub lewa), po której wyświetlany jest przycisk maksymalizacji prawego panelu.",
+  "config.priority.description": "Priorytet położenia przycisku na pasku stanu. Wyższa wartość przesuwa przycisk bardziej w lewo w grupie prawej (np. 100.025 dla pozycji między Tab Settings a Antigravity, -100 dla prawego skraju).",
+  "config.icon.description": "Ikona lub etykieta przycisku na pasku stanu w składni Codicon (np. $(sparkle), $(layout-sidebar-right)).",
+  "config.tooltipLabel.description": "Bazowy tekst podpowiedzi (tooltipa) wyświetlany przed skrótem klawiszowym w nawiasie."
+}

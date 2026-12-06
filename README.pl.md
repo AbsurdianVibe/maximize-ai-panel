@@ -6,7 +6,7 @@ Rozszerzenie dla edytorów opartych na VS Code (Antigravity IDE, Cursor, Windsur
 
 ## Wymagania
 
-- Silnik `vscode` w wersji `^1.97.0` lub nowszej (z obsługą komendy `workbench.action.toggleMaximizedAuxiliaryBar`).
+- Silnik `vscode` w wersji `^1.102.0` lub nowszej (z obsługą komendy `workbench.action.toggleMaximizedAuxiliaryBar`).
 
 ## Działanie
 

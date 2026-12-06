@@ -6,7 +6,7 @@ An extension for VS Code-based editors (Antigravity IDE, Cursor, Windsurf, Visua
 
 ## Requirements
 
-- `vscode` engine version `^1.97.0` or newer (supporting the `workbench.action.toggleMaximizedAuxiliaryBar` command).
+- `vscode` engine version `^1.102.0` or newer (supporting the `workbench.action.toggleMaximizedAuxiliaryBar` command).
 
 ## How It Works
 

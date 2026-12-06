@@ -1,0 +1,7 @@
+{
+  "extension.description": "Status Bar button to maximize and restore the right panel (Secondary Side Bar) in Antigravity IDE, Cursor, Windsurf, and VS Code.",
+  "config.alignment.description": "Side of the Status Bar (right or left) where the button to maximize the right panel is displayed.",
+  "config.priority.description": "Position priority of the button on the Status Bar. A higher value moves the button further left in the right group (e.g., 100.025 to place it between Tab Settings and Antigravity, -100 for the far right).",
+  "config.icon.description": "Icon or label of the Status Bar button in Codicon syntax (e.g., $(sparkle), $(layout-sidebar-right)).",
+  "config.tooltipLabel.description": "Base tooltip text displayed before the keyboard shortcut in parentheses."
+}
