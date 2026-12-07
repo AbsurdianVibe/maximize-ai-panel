@@ -1,4 +1,4 @@
-**Language / Język:** **English** | [Polski](README.pl.md)
+**Language / Język:** **English** | [Polski](README.pl.md) · [GitHub](https://github.com/AbsurdianVibe/maximize-ai-panel) · [Issues](https://github.com/AbsurdianVibe/maximize-ai-panel/issues)
 
 # Maximize AI Panel
 
@@ -45,9 +45,9 @@ npx --yes @vscode/vsce package --no-dependencies
 2. Install the generated file locally from the command line (Antigravity IDE or VS Code):
 
 ```powershell
-antigravity-ide --install-extension maximize-ai-panel-0.2.0.vsix --force
+antigravity-ide --install-extension maximize-ai-panel-0.2.1.vsix --force
 # or for VS Code:
-code --install-extension maximize-ai-panel-0.2.0.vsix --force
+code --install-extension maximize-ai-panel-0.2.1.vsix --force
 ```
 
    Alternatively, install via the IDE UI: `Extensions` → `...` menu → `Install from VSIX...`.

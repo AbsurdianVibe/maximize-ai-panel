@@ -2,7 +2,7 @@
   "name": "maximize-ai-panel",
   "displayName": "Maximize AI Panel",
   "description": "%extension.description%",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#161B26",

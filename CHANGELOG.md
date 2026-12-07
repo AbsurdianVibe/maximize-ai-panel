@@ -2,6 +2,12 @@
 
 All notable changes to the **Maximize AI Panel** extension will be documented in this file.
 
+## [0.2.1] - 2026-12-07
+
+### Changed
+- Added direct `GitHub` and `Issues` navigation links to the top bar of `README.md` and `README.pl.md` so repository and issue tracker links remain accessible directly inside IDE extension details views.
+- Updated local VSIX installation command examples in documentation to `0.2.1`.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
