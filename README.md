@@ -14,6 +14,7 @@ An extension for VS Code-based editors (Antigravity IDE, Cursor, Windsurf, Visua
 
 - Clicking the Status Bar button maximizes the right panel (Secondary Side Bar) or restores the previous window layout.
 - The button tooltip dynamically reads the active keyboard shortcut from the user's `keybindings.json` file (with formatting support for Windows/Linux and `Option` on macOS) and displays it in the `<label> (<shortcut>)` format.
+- The hover tooltip also includes direct clickable `Settings` (opening extension settings filtered to `maximizeAiPanel`) and `Shortcut` (opening Keyboard Shortcuts filtered to `workbench.action.toggleMaximizedAuxiliaryBar`) links.
 
 ## Settings
 
@@ -45,9 +46,9 @@ npx --yes @vscode/vsce package --no-dependencies
 2. Install the generated file locally from the command line (Antigravity IDE or VS Code):
 
 ```powershell
-antigravity-ide --install-extension maximize-ai-panel-0.2.1.vsix --force
+antigravity-ide --install-extension maximize-ai-panel-0.2.2.vsix --force
 # or for VS Code:
-code --install-extension maximize-ai-panel-0.2.1.vsix --force
+code --install-extension maximize-ai-panel-0.2.2.vsix --force
 ```
 
    Alternatively, install via the IDE UI: `Extensions` → `...` menu → `Install from VSIX...`.

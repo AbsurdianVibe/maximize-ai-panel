@@ -2,6 +2,11 @@
 
 All notable changes to the **Maximize AI Panel** extension will be documented in this file.
 
+## [0.2.2] - 2026-12-19
+
+### Added
+- Interactive `Settings` (`workbench.action.openSettings` filtered to `maximizeAiPanel`) and `Shortcut` (`workbench.action.openGlobalKeybindings` filtered to `workbench.action.toggleMaximizedAuxiliaryBar`) command links inside a trusted `MarkdownString` Status Bar tooltip (with theme icon support and Markdown-escaped action label).
+
 ## [0.2.1] - 2026-12-07
 
 ### Changed

@@ -3,10 +3,11 @@
  *
  * Przepływ danych: podczas aktywacji odczytuje ustawienia z sekcji `maximizeAiPanel` (strona, priorytet,
  * ikona, etykieta tooltipa), tworzy element Status Bar podpięty pod `workbench.action.toggleMaximizedAuxiliaryBar`,
- * wyznacza ścieżkę `keybindings.json` i utrzymuje aktualny tooltip oraz pozycję przycisku na żywo przy zmianie
- * skrótów lub ustawień (przebudowując StatusBarItem bez wymuszania przeładowania okna).
+ * wyznacza ścieżkę `keybindings.json` i utrzymuje na żywo pozycję przycisku oraz zaufany tooltip `MarkdownString`
+ * (etykieta ze skrótem oraz linki do ustawień i skrótu klawiszowego) przy zmianie skrótów lub ustawień bez przeładowania okna.
  * Zależności: API `vscode` oraz lokalny moduł `./odczytSkrotu`.
- * Niezmienniki: bieżący element paska stanu i subskrypcje są zawsze zwalniane przy przebudowie i dezaktywacji.
+ * Niezmienniki: bieżący element paska stanu i subskrypcje są zawsze zwalniane przy przebudowie i dezaktywacji,
+ * a linki `command:` w tooltipie zezwalają wyłącznie na otwarcie ustawień wtyczki oraz edytora skrótów klawiszowych.
  */
 
 'use strict';
@@ -22,8 +23,12 @@ const {
 const SEKCJA_KONFIGURACJI = 'maximizeAiPanel';
 const NAZWA_ELEMENTU_PASKA_STANU = 'Maximize AI Panel';
 const KOMENDA_MAKSYMALIZACJI = 'workbench.action.toggleMaximizedAuxiliaryBar';
+const KOMENDA_OTWARCIA_USTAWIEN = 'workbench.action.openSettings';
+const KOMENDA_OTWARCIA_SKROTOW = 'workbench.action.openGlobalKeybindings';
 const DOMYSLNA_IKONA = '$(sparkle)';
 const DOMYSLNA_ETYKIETA_TOOLTIPA = 'Maximize AI Panel';
+const ETYKIETA_LINKU_USTAWIEN = '$(gear) Settings';
+const ETYKIETA_LINKU_SKROTU = '$(keyboard) Shortcut';
 const DOMYSLNY_PRIORYTET = -100;
 const WYROWNANIE_LEWE = 'left';
 
@@ -65,6 +70,35 @@ function odczytajKonfiguracjePrzycisku() {
 }
 
 /**
+ * Buduje link Markdown wywołujący wskazaną komendę VS Code z argumentem tekstowym zakodowanym w URI.
+ * @param {string} etykieta Widoczny tekst odnośnika (z opcjonalną ikoną Codicon).
+ * @param {string} idKomendy Identyfikator docelowej komendy VS Code.
+ * @param {string} argument Argument przekazywany do komendy (np. filtr wyszukiwania).
+ * @returns {string} Sformatowany link Markdown `command:`.
+ */
+function utworzLinkKomendy(etykieta, idKomendy, argument) {
+  const zakodowanyArgument = encodeURIComponent(JSON.stringify(argument));
+  return `[${etykieta}](command:${idKomendy}?${zakodowanyArgument})`;
+}
+
+/**
+ * Buduje zaufany tooltip Markdown zawierający bezpieczną etykietę akcji oraz linki do ustawień i konfiguracji skrótu.
+ * @param {string} tresc Tekst etykiety z opcjonalnym skrótem klawiszowym.
+ * @returns {vscode.MarkdownString} Obiekt tooltipa z włączoną obsługą ikon motywu oraz dozwolonych komend.
+ */
+function utworzMarkdownTooltipa(tresc) {
+  const tooltip = new vscode.MarkdownString('', true);
+  const linkUstawien = utworzLinkKomendy(ETYKIETA_LINKU_USTAWIEN, KOMENDA_OTWARCIA_USTAWIEN, SEKCJA_KONFIGURACJI);
+  const linkSkrotu = utworzLinkKomendy(ETYKIETA_LINKU_SKROTU, KOMENDA_OTWARCIA_SKROTOW, KOMENDA_MAKSYMALIZACJI);
+
+  tooltip.isTrusted = { enabledCommands: [KOMENDA_OTWARCIA_USTAWIEN, KOMENDA_OTWARCIA_SKROTOW] };
+  tooltip.appendText(tresc);
+  tooltip.appendMarkdown(`\n\n---\n\n${linkUstawien} · ${linkSkrotu}`);
+
+  return tooltip;
+}
+
+/**
  * Aktualizuje tooltip oraz etykietę dostępności przycisku na podstawie aktualnego skrótu z dysku.
  * @param {vscode.StatusBarItem} elementPaska Instancja elementu na pasku stanu.
  * @param {string|null} sciezkaPlikuSkrotow Ścieżka do pliku `keybindings.json` użytkownika.
@@ -74,7 +108,7 @@ function aktualizujTooltip(elementPaska, sciezkaPlikuSkrotow, etykietaTooltipa) 
   const skrot = odczytajSkrotZPliku(sciezkaPlikuSkrotow, KOMENDA_MAKSYMALIZACJI);
   const tresc = zbudujTrescTooltipa(etykietaTooltipa, skrot);
 
-  elementPaska.tooltip = tresc;
+  elementPaska.tooltip = utworzMarkdownTooltipa(tresc);
   elementPaska.accessibilityInformation = {
     label: tresc,
     role: 'button'

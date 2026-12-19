@@ -14,6 +14,7 @@ Rozszerzenie dla edytorów opartych na VS Code (Antigravity IDE, Cursor, Windsur
 
 - Kliknięcie przycisku na pasku stanu maksymalizuje prawy panel (Secondary Side Bar) lub przywraca poprzedni układ okna.
 - Tooltip przycisku odczytuje na żywo aktywny skrót klawiszowy z pliku `keybindings.json` użytkownika (z obsługą formatowania dla Windows/Linux oraz `Option` na macOS) i prezentuje go w formacie `<etykieta> (<skrót>)`.
+- Tooltip zawiera również bezpośrednie klikalne linki `Settings` (otwierający ustawienia przefiltrowane do `maximizeAiPanel`) oraz `Shortcut` (otwierający edytor skrótów klawiszowych przefiltrowany do `workbench.action.toggleMaximizedAuxiliaryBar`).
 
 ## Ustawienia (`Settings`)
 
@@ -45,9 +46,9 @@ npx --yes @vscode/vsce package --no-dependencies
 2. Zainstaluj wygenerowany plik lokalnie z linii poleceń (Antigravity IDE lub VS Code):
 
 ```powershell
-antigravity-ide --install-extension maximize-ai-panel-0.2.1.vsix --force
+antigravity-ide --install-extension maximize-ai-panel-0.2.2.vsix --force
 # lub dla VS Code:
-code --install-extension maximize-ai-panel-0.2.1.vsix --force
+code --install-extension maximize-ai-panel-0.2.2.vsix --force
 ```
 
    Alternatywnie zainstaluj przez interfejs IDE: `Extensions` → menu `...` → `Install from VSIX...`.
